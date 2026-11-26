@@ -2948,4 +2948,68 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     installFinalZoom();
   }
+})();/* =========================================================
+   15 AUGUST — SAME SYSTEM AS OTHER WORK CARDS
+   Paste at the very END of script.js
+========================================================= */
+(function () {
+  "use strict";
+
+  // 1) Purana alag wala 15 August card aur modal hatao
+  document.getElementById("aug15-project-card")?.remove();
+  document.getElementById("aug15-modal")?.remove();
+  document.body.classList.remove("aug15-modal-open");
+
+  // Duplicate se bachao
+  if (document.getElementById("work-card-15-august")) return;
+
+  const grid = document.querySelector(".portfolio-grid");
+  if (!grid) return;
+
+  // 2) Gallery data (baaki projects ki tarah projectGalleries mein)
+  const images = Array.from(
+    { length: 13 },
+    (_, i) => `15-August/images/${i + 1}.webp`
+  );
+
+  projectGalleries["15-august"] = {
+    title: "15 August",
+    category: "Posters",
+    description: "Independence Day creative collection with multiple poster designs.",
+    images: images
+  };
+
+  // 3) Bilkul baaki cards jaisa work-card
+  const card = document.createElement("article");
+  card.id = "work-card-15-august";
+  card.className = "work-card reveal is-visible";
+  card.dataset.category = "posters";
+
+  card.innerHTML = `
+    <img src="${images[0]}" alt="15 August poster designs by DarshanFx" loading="lazy">
+    <div class="work-content">
+      <h3>15 August</h3>
+      <button class="project-preview-btn" type="button" data-project="15-august">
+        View Project
+      </button>
+    </div>
+  `;
+
+  grid.appendChild(card);
+
+  // 4) View Project click -> common gallery modal
+  card.querySelector("[data-project]").addEventListener("click", () => {
+    openProjectModal("15-august");
+  });
+
+  // 5) Filter buttons (Posters / All) ke saath kaam kare
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      card.classList.toggle(
+        "is-hidden",
+        !(filter === "all" || filter === card.dataset.category)
+      );
+    });
+  });
 })();
