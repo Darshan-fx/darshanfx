@@ -11,7 +11,7 @@
     "location": "Rajasthan, India",
     "turnaroundNote": "Typical turnaround: 24–48 hrs • Direct WhatsApp & email replies",
     "yearsExperience": "1+",
-    "designsCreated": 1800
+    "designsCreated": 180015
   },
   "projects": [
     {
@@ -23,7 +23,11 @@
       "layout": "collage",
       "featured": false,
       "description": "A complete poster design project with multiple campaign variations and visual directions.",
-      "meta": ["Campaign Poster", "Print & Digital", "Adobe Photoshop"],
+      "meta": [
+        "Campaign Poster",
+        "Print & Digital",
+        "Adobe Photoshop"
+      ],
       "images": [
         "assets/images/projects/event-launch/1.webp",
         "assets/images/projects/event-launch/2.webp",
@@ -39,7 +43,11 @@
       "layout": "landscape",
       "featured": false,
       "description": "Thumbnail design variations focused on contrast, clarity, and scroll-stopping visual impact.",
-      "meta": ["16:9 YouTube Format", "High-CTR Hierarchy", "Adobe Photoshop"],
+      "meta": [
+        "16:9 YouTube Format",
+        "High-CTR Hierarchy",
+        "Adobe Photoshop"
+      ],
       "images": [
         "assets/images/projects/youtube-thumbnail/1.webp",
         "assets/images/projects/youtube-thumbnail/2.webp",
@@ -57,7 +65,11 @@
       "layout": "collage",
       "featured": false,
       "description": "Branding graphics, mockups, identity previews, and professional visual presentation.",
-      "meta": ["Brand Creatives", "Ad & Social Ready", "Photoshop & Illustrator"],
+      "meta": [
+        "Brand Creatives",
+        "Ad & Social Ready",
+        "Photoshop & Illustrator"
+      ],
       "images": [
         "assets/images/projects/branding/1.webp",
         "assets/images/projects/branding/2.webp",
@@ -74,7 +86,11 @@
       "layout": "collage",
       "featured": false,
       "description": "A set of social media creatives designed for promotional campaigns and brand communication.",
-      "meta": ["Feed & Story Series", "Campaign Visuals", "HD Exports"],
+      "meta": [
+        "Feed & Story Series",
+        "Campaign Visuals",
+        "HD Exports"
+      ],
       "images": [
         "assets/images/projects/social-media/1.webp",
         "assets/images/projects/social-media/2.webp",
@@ -93,7 +109,11 @@
       "layout": "collage",
       "featured": false,
       "description": "Mockup presentation images showing how the final design looks in realistic placements.",
-      "meta": ["Product Mockups", "Client Presentations", "Realistic Lighting"],
+      "meta": [
+        "Product Mockups",
+        "Client Presentations",
+        "Realistic Lighting"
+      ],
       "images": [
         "assets/images/projects/mockup/1.webp",
         "assets/images/projects/mockup/2.webp",
@@ -115,7 +135,11 @@
       "layout": "collage",
       "featured": false,
       "description": "Political and public campaign poster visuals with clear message hierarchy.",
-      "meta": ["Public Outreach", "Print & WhatsApp Ready", "Bold Typography"],
+      "meta": [
+        "Public Outreach",
+        "Print & WhatsApp Ready",
+        "Bold Typography"
+      ],
       "images": [
         "assets/images/projects/political-poster/1.webp",
         "assets/images/projects/political-poster/2.webp",
@@ -133,7 +157,11 @@
       "layout": "collage",
       "featured": true,
       "description": "Independence Day creative collection featuring 13 custom poster variations.",
-      "meta": ["13 Poster Series", "Festival Campaigns", "Print & Social HD"],
+      "meta": [
+        "13 Poster Series",
+        "Festival Campaigns",
+        "Print & Social HD"
+      ],
       "images": [
         "15-August/images/1.webp",
         "15-August/images/2.webp",
