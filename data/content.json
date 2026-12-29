@@ -1,0 +1,171 @@
+{
+  "settings": {
+    "brandName": "DarshanFx",
+    "available": true,
+    "availabilityText": "Available for freelance projects",
+    "heroTitleLine1": "Premium design",
+    "heroTitleLine2": "that drives attention.",
+    "heroSubtitle": "DarshanFx creates clean, modern, attention-grabbing posters, YouTube thumbnails, branding graphics, social media creatives, and promotional campaign visuals built for real client impact.",
+    "whatsappNumber": "918503925764",
+    "email": "darshanfxonline@gmail.com",
+    "location": "Rajasthan, India",
+    "turnaroundNote": "Typical turnaround: 24–48 hrs • Direct WhatsApp & email replies",
+    "yearsExperience": "1+",
+    "designsCreated": 1800
+  },
+  "projects": [
+    {
+      "id": "event-launch",
+      "title": "Event Launch Poster",
+      "category": "posters",
+      "categoryLabel": "Posters",
+      "unitLabel": "Designs",
+      "layout": "collage",
+      "featured": false,
+      "description": "A complete poster design project with multiple campaign variations and visual directions.",
+      "meta": ["Campaign Poster", "Print & Digital", "Adobe Photoshop"],
+      "images": [
+        "assets/images/projects/event-launch/1.webp",
+        "assets/images/projects/event-launch/2.webp",
+        "assets/images/projects/event-launch/3.webp"
+      ]
+    },
+    {
+      "id": "youtube-thumbnail",
+      "title": "Creator Video Thumbnail",
+      "category": "thumbnails",
+      "categoryLabel": "Thumbnails",
+      "unitLabel": "Designs",
+      "layout": "landscape",
+      "featured": false,
+      "description": "Thumbnail design variations focused on contrast, clarity, and scroll-stopping visual impact.",
+      "meta": ["16:9 YouTube Format", "High-CTR Hierarchy", "Adobe Photoshop"],
+      "images": [
+        "assets/images/projects/youtube-thumbnail/1.webp",
+        "assets/images/projects/youtube-thumbnail/2.webp",
+        "assets/images/projects/youtube-thumbnail/3.webp",
+        "assets/images/projects/youtube-thumbnail/4.webp",
+        "assets/images/projects/youtube-thumbnail/5.webp"
+      ]
+    },
+    {
+      "id": "branding",
+      "title": "Business Brand Graphics",
+      "category": "branding",
+      "categoryLabel": "Branding",
+      "unitLabel": "Designs",
+      "layout": "collage",
+      "featured": false,
+      "description": "Branding graphics, mockups, identity previews, and professional visual presentation.",
+      "meta": ["Brand Creatives", "Ad & Social Ready", "Photoshop & Illustrator"],
+      "images": [
+        "assets/images/projects/branding/1.webp",
+        "assets/images/projects/branding/2.webp",
+        "assets/images/projects/branding/3.webp",
+        "assets/images/projects/branding/4.webp"
+      ]
+    },
+    {
+      "id": "social-media",
+      "title": "Promotion Creative Set",
+      "category": "social-media",
+      "categoryLabel": "Social Media",
+      "unitLabel": "Designs",
+      "layout": "collage",
+      "featured": false,
+      "description": "A set of social media creatives designed for promotional campaigns and brand communication.",
+      "meta": ["Feed & Story Series", "Campaign Visuals", "HD Exports"],
+      "images": [
+        "assets/images/projects/social-media/1.webp",
+        "assets/images/projects/social-media/2.webp",
+        "assets/images/projects/social-media/3.webp",
+        "assets/images/projects/social-media/4.webp",
+        "assets/images/projects/social-media/5.webp",
+        "assets/images/projects/social-media/6.webp"
+      ]
+    },
+    {
+      "id": "mockup",
+      "title": "Premium Mockup Presentation",
+      "category": "mockups",
+      "categoryLabel": "Mockups",
+      "unitLabel": "Designs",
+      "layout": "collage",
+      "featured": false,
+      "description": "Mockup presentation images showing how the final design looks in realistic placements.",
+      "meta": ["Product Mockups", "Client Presentations", "Realistic Lighting"],
+      "images": [
+        "assets/images/projects/mockup/1.webp",
+        "assets/images/projects/mockup/2.webp",
+        "assets/images/projects/mockup/3.webp",
+        "assets/images/projects/mockup/4.webp",
+        "assets/images/projects/mockup/5.webp",
+        "assets/images/projects/mockup/6.webp",
+        "assets/images/projects/mockup/7.webp",
+        "assets/images/projects/mockup/8.webp",
+        "assets/images/projects/mockup/9.webp"
+      ]
+    },
+    {
+      "id": "political-poster",
+      "title": "Public Campaign Poster",
+      "category": "posters",
+      "categoryLabel": "Posters",
+      "unitLabel": "Designs",
+      "layout": "collage",
+      "featured": false,
+      "description": "Political and public campaign poster visuals with clear message hierarchy.",
+      "meta": ["Public Outreach", "Print & WhatsApp Ready", "Bold Typography"],
+      "images": [
+        "assets/images/projects/political-poster/1.webp",
+        "assets/images/projects/political-poster/2.webp",
+        "assets/images/projects/political-poster/3.webp",
+        "assets/images/projects/political-poster/4.webp",
+        "assets/images/projects/political-poster/5.webp"
+      ]
+    },
+    {
+      "id": "15-august",
+      "title": "15 August — Independence Day Series",
+      "category": "posters",
+      "categoryLabel": "Featured Collection",
+      "unitLabel": "Posters",
+      "layout": "collage",
+      "featured": true,
+      "description": "Independence Day creative collection featuring 13 custom poster variations.",
+      "meta": ["13 Poster Series", "Festival Campaigns", "Print & Social HD"],
+      "images": [
+        "15-August/images/1.webp",
+        "15-August/images/2.webp",
+        "15-August/images/3.webp",
+        "15-August/images/4.webp",
+        "15-August/images/5.webp",
+        "15-August/images/6.webp",
+        "15-August/images/7.webp",
+        "15-August/images/8.webp",
+        "15-August/images/9.webp",
+        "15-August/images/10.webp",
+        "15-August/images/11.webp",
+        "15-August/images/12.webp",
+        "15-August/images/13.webp"
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "The poster looked professional and was delivered on time. The design made our local promotion feel more polished and easier to share.",
+      "author": "Local Business Client",
+      "role": "Retail Promotion"
+    },
+    {
+      "quote": "My thumbnails became much clearer and more attractive on mobile. The style fits my channel and the files were ready to upload.",
+      "author": "YouTube Creator",
+      "role": "Video Content"
+    },
+    {
+      "quote": "DarshanFx understood the brand direction quickly and created graphics that felt modern without becoming complicated.",
+      "author": "Brand Owner",
+      "role": "Identity Graphics"
+    }
+  ]
+}

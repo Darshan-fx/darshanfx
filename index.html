@@ -1,8 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -33,20 +30,13 @@ href="https://darshanfx.vercel.app/">
   <meta name="twitter:title" content="DarshanFx | Premium Graphic Designer">
   <meta name="twitter:description" content="Client-focused graphic design for creators, brands, events, and campaigns.">
   <meta name="twitter:image" content="https://darshanfx.vercel.app/og-image.jpg?v=2">
+  <link rel="icon" type="image/webp" href="assets/images/logo.webp">
+  <link rel="apple-touch-icon" href="assets/images/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  
-  <!-- Vercel Web Analytics -->
-  <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
-
-  <!-- Vercel Speed Insights -->
-  <script>
-    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/speed-insights/script.js"></script>
 
   <script type="application/ld+json">
   {
@@ -115,44 +105,10 @@ href="https://darshanfx.vercel.app/">
 
 </head>
 <body>
-<div class="project-zoom-overlay" data-project-zoom aria-hidden="true">
-
-  <button
-    class="project-zoom-close"
-    type="button"
-    data-project-zoom-close
-    aria-label="Close zoom"
-  >
-    ×
-  </button>
-
-  <div class="project-zoom-canvas" data-project-zoom-canvas>
-    <img src="" alt="Zoomed project preview" data-project-zoom-image>
-  </div>
-
-  <div class="project-zoom-controls">
-
-    <button type="button" data-project-zoom-out aria-label="Zoom out">
-      −
-    </button>
-
-    <span data-project-zoom-value>100%</span>
-
-    <button type="button" data-project-zoom-in aria-label="Zoom in">
-      +
-    </button>
-
-    <button type="button" data-project-zoom-reset aria-label="Reset zoom">
-      ↺
-    </button>
-
-  </div>
-</div>
-
-<a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="home">
     <nav class="navbar" aria-label="Primary navigation">
-      <a class="brand" href="" aria-label="DarshanFx home">
+      <a class="brand" href="#main" aria-label="DarshanFx home">
         <span class="brand-mark"><img src="assets/images/logo.webp" alt="DarshanFx logo"></span>
         <span>DarshanFx</span>
       </a>
@@ -200,11 +156,14 @@ href="https://darshanfx.vercel.app/">
     <section class="hero section-pad" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <p class="eyebrow"></p>
-         <h1 id="hero-title">
-  <span>Premium design</span>
-  <span>that drives attention.</span>
-</h1>
+          <p class="availability-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for freelance projects
+          </p>
+          <h1 id="hero-title">
+            <span>Premium design</span>
+            <span>that drives attention.</span>
+          </h1>
           <p class="hero-subtitle">DarshanFx creates clean, modern, attention-grabbing posters, YouTube thumbnails,
             branding graphics, social media creatives, and promotional campaign visuals built for real client impact.
           </p>
@@ -216,39 +175,24 @@ href="https://darshanfx.vercel.app/">
           </div>
           <div class="trust-row" aria-label="Trust highlights">
             <span>Freelance Designer from India</span>
-            <span>Fast Delivery</span>
-            <span>Premium Quality</span>
+            <span>24–48 hr Turnaround</span>
+            <span>HD Print &amp; Digital Exports</span>
           </div>
         </div>
 
-        <div class="hero-visual reveal" aria-label="Portfolio preview">
-          <article class="mockup-card mockup-main">
-            <!-- HERO MAIN IMAGE: replace only src below -->
-            <div class="mockup-image">
-            </div>
-            <div>
-              <span>Campaign Poster</span>
-              <strong>Bold visual direction</strong>
-            </div>
-          </article>
-          <article class="mockup-card mockup-float mockup-thumb">
-            <!-- HERO THUMBNAIL IMAGE: replace only src below -->
-            <div class="mockup-image thumb-art">
-            </div>
-            <div>
-              <span>Thumbnail</span>
-              <strong>Scroll-stopping contrast</strong>
-            </div>
-          </article>
-          <article class="mockup-card mockup-float mockup-brand">
-            <!-- HERO BRANDING IMAGE: replace only src below -->
-            <div class="mockup-image brand-art">
-            </div>
-            <div>
-              <span>Brand Kit</span>
-              <strong>Clean identity system</strong>
-            </div>
-          </article>
+        <div class="hero-visual reveal" aria-label="Featured portfolio showcase">
+          <button class="hero-showcase-card hero-card-main" type="button" data-open-project="event-launch" aria-label="Open Event Launch Poster project">
+            <img src="assets/images/projects/event-launch/1.webp" alt="Featured campaign poster design by DarshanFx" fetchpriority="high" decoding="async">
+            <span class="hero-card-label">Campaign Poster</span>
+          </button>
+          <button class="hero-showcase-card hero-card-brand" type="button" data-open-project="branding" aria-label="Open Business Brand Graphics project">
+            <img src="assets/images/projects/branding/1.webp" alt="Featured luxury brand graphic by DarshanFx" decoding="async">
+            <span class="hero-card-label">Brand Creative</span>
+          </button>
+          <button class="hero-showcase-card hero-card-thumb" type="button" data-open-project="youtube-thumbnail" aria-label="Open Creator Video Thumbnail project">
+            <img src="assets/images/projects/youtube-thumbnail/1.webp" alt="Featured YouTube thumbnail design by DarshanFx" decoding="async">
+            <span class="hero-card-label">YouTube Thumbnail</span>
+          </button>
         </div>
       </div>
     </section>
@@ -300,44 +244,44 @@ href="https://darshanfx.vercel.app/">
     <section class="portfolio section-pad" id="work" aria-labelledby="work-title">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow"></p>
           <h2 id="work-title">Recent Projects & Campaigns</h2>
           <p>Selected projects created for brands, creators and campaigns.</p>
         </div>
 
         <div class="filter-bar reveal" aria-label="Portfolio filters">
-          <button class="filter-btn active" type="button" data-filter="all">All</button>
-          <button class="filter-btn" type="button" data-filter="posters">Posters</button>
-          <button class="filter-btn" type="button" data-filter="thumbnails">Thumbnails</button>
-          <button class="filter-btn" type="button" data-filter="branding">Branding</button>
-          <button class="filter-btn" type="button" data-filter="social-media">Social Media</button>
-          <button class="filter-btn" type="button" data-filter="mockups">Mockups</button>
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="posters" aria-pressed="false">Posters</button>
+          <button class="filter-btn" type="button" data-filter="thumbnails" aria-pressed="false">Thumbnails</button>
+          <button class="filter-btn" type="button" data-filter="branding" aria-pressed="false">Branding</button>
+          <button class="filter-btn" type="button" data-filter="social-media" aria-pressed="false">Social Media</button>
+          <button class="filter-btn" type="button" data-filter="mockups" aria-pressed="false">Mockups</button>
         </div>
 
         <div class="portfolio-grid">
 
           <!-- WORK CARD 1: Poster -->
           <article class="work-card reveal" data-category="posters">
-            <img src="assets/images/event-campaign.png" alt="Event campaign poster design by DarshanFx" loading="lazy">
+            <img src="assets/images/projects/event-launch/1.webp" alt="Event campaign poster design by DarshanFx" loading="lazy">
             <div class="work-content">
-              <!-- <span>Posters</span> -->
-              <h3>Event Launch Poster</h3>
-              <!-- <p>A bold campaign poster concept with clean messaging and premium contrast.</p> -->
-              <button class="project-preview-btn" type="button" data-project="event-launch">
+              <div class="work-meta">
+                <span class="work-tag">Posters &bull; 3 Designs</span>
+                <h3>Event Launch Poster</h3>
+              </div>
+              <button class="project-preview-btn" type="button" data-project="event-launch" aria-label="View Event Launch Poster">
                 View Project
               </button>
-
             </div>
           </article>
 
           <!-- WORK CARD 2: YouTube Thumbnail -->
-          <article class="work-card reveal" data-category="thumbnails">
-            <img src="assets/images/youtube-thumbnail.webp" alt="YouTube thumbnail design by DarshanFx" loading="lazy">
+          <article class="work-card reveal" data-category="thumbnails" data-layout="landscape">
+            <img src="assets/images/projects/youtube-thumbnail/1.webp" alt="YouTube thumbnail design by DarshanFx" loading="lazy">
             <div class="work-content">
-              <!-- <span>Thumbnails</span> -->
-              <h3>Creator Video Thumbnail</h3>
-              <!-- <p>Clear focal point, strong curiosity gap, and readable text for mobile viewers.</p> -->
-              <button class="project-preview-btn" type="button" data-project="youtube-thumbnail">
+              <div class="work-meta">
+                <span class="work-tag">Thumbnails &bull; 5 Designs</span>
+                <h3>Creator Video Thumbnail</h3>
+              </div>
+              <button class="project-preview-btn" type="button" data-project="youtube-thumbnail" aria-label="View Creator Video Thumbnail">
                 View Project
               </button>
             </div>
@@ -345,13 +289,14 @@ href="https://darshanfx.vercel.app/">
 
           <!-- WORK CARD 3: Branding -->
           <article class="work-card reveal" data-category="branding">
-            <img src="assets/images/branding-mockup.webp" alt="Branding graphics and mockup design by DarshanFx"
+            <img src="assets/images/projects/branding/1.webp" alt="Branding graphics and mockup design by DarshanFx"
               loading="lazy">
             <div class="work-content">
-              <!-- <span>Branding</span> -->
-              <h3>Business Brand Graphics</h3>
-              <!-- <p>A clean visual identity concept for a modern local business presence.</p> -->
-              <button class="project-preview-btn" type="button" data-project="branding">
+              <div class="work-meta">
+                <span class="work-tag">Branding &bull; 4 Designs</span>
+                <h3>Business Brand Graphics</h3>
+              </div>
+              <button class="project-preview-btn" type="button" data-project="branding" aria-label="View Business Brand Graphics">
                 View Project
               </button>
             </div>
@@ -359,12 +304,13 @@ href="https://darshanfx.vercel.app/">
 
           <!-- WORK CARD 4: Social Media -->
           <article class="work-card reveal" data-category="social-media">
-            <img src="assets/images/poster-design.webp" alt="Social media creative design by DarshanFx" loading="lazy">
+            <img src="assets/images/projects/social-media/1.webp" alt="Social media creative design by DarshanFx" loading="lazy">
             <div class="work-content">
-              <!-- <span>Social Media</span> -->
-              <h3>Promotion Creative Set</h3>
-              <!-- <p>Reusable social creatives with strong rhythm across feed and story formats.</p> -->
-              <button class="project-preview-btn" type="button" data-project="social-media">
+              <div class="work-meta">
+                <span class="work-tag">Social Media &bull; 6 Designs</span>
+                <h3>Promotion Creative Set</h3>
+              </div>
+              <button class="project-preview-btn" type="button" data-project="social-media" aria-label="View Promotion Creative Set">
                 View Project
               </button>
             </div>
@@ -372,12 +318,13 @@ href="https://darshanfx.vercel.app/">
 
           <!-- WORK CARD 5: Mockup -->
           <article class="work-card reveal" data-category="mockups">
-            <img src="assets/images/→ mockup-design.webp" alt="Premium mockup presentation by DarshanFx" loading="lazy">
+            <img src="assets/images/projects/mockup/1.webp" alt="Premium mockup presentation by DarshanFx" loading="lazy">
             <div class="work-content">
-              <!-- <span>Mockups</span> -->
-              <h3>Premium Mockup Presentation</h3>
-              <!-- <p>Polished mockup layouts that help clients visualize final design usage.</p> -->
-              <button class="project-preview-btn" type="button" data-project="mockup">
+              <div class="work-meta">
+                <span class="work-tag">Mockups &bull; 9 Designs</span>
+                <h3>Premium Mockup Presentation</h3>
+              </div>
+              <button class="project-preview-btn" type="button" data-project="mockup" aria-label="View Premium Mockup Presentation">
                 View Project
               </button>
             </div>
@@ -385,12 +332,27 @@ href="https://darshanfx.vercel.app/">
 
           <!-- WORK CARD 6: Political/Public Campaign Poster -->
           <article class="work-card reveal" data-category="posters">
-            <img src="assets/images/political-poster.webp" alt="Political poster design by DarshanFx" loading="lazy">
+            <img src="assets/images/projects/political-poster/1.webp" alt="Political poster design by DarshanFx" loading="lazy">
             <div class="work-content">
-              <!-- <span>Posters</span> -->
-              <h3>Public Campaign Poster</h3>
-              <!-- <p>A message-first poster system designed for clarity, reach, and trust.</p> -->
-              <button class="project-preview-btn" type="button" data-project="political-poster">
+              <div class="work-meta">
+                <span class="work-tag">Posters &bull; 5 Designs</span>
+                <h3>Public Campaign Poster</h3>
+              </div>
+              <button class="project-preview-btn" type="button" data-project="political-poster" aria-label="View Public Campaign Poster">
+                View Project
+              </button>
+            </div>
+          </article>
+
+          <!-- WORK CARD 7: 15 August Featured Collection -->
+          <article class="work-card work-card-featured reveal" id="work-card-15-august" data-category="posters">
+            <img src="15-August/images/1.webp" alt="15 August poster designs by DarshanFx" loading="lazy">
+            <div class="work-content">
+              <div class="work-meta">
+                <span class="work-tag">Featured Collection &bull; 13 Posters</span>
+                <h3>15 August — Independence Day Series</h3>
+              </div>
+              <button class="project-preview-btn" type="button" data-project="15-august" aria-label="View 15 August collection">
                 View Project
               </button>
             </div>
@@ -458,7 +420,6 @@ I work fast, communicate clearly, and export every file in HD so it's ready to p
           <h2 id="process-title">A clear workflow from idea to final files.</h2>
           <p>Simple communication, focused direction, and polished delivery keep every project moving smoothly.</p>
         </div>
-<section class="process-section glass-bg"></section>
         <div class="process-card glass-card">
           <article class="process-step reveal">
             <span>01</span>
@@ -533,21 +494,26 @@ I work fast, communicate clearly, and export every file in HD so it's ready to p
 
   <a class="flip-contact-card" href="mailto:darshanfxonline@gmail.com">
     <div class="flip-inner">
-      <div class="flip-front">Email:darshanfxonline@gmail.com</div>
+      <div class="flip-front">Email: darshanfxonline@gmail.com</div>
       <div class="flip-back">Let’s connect</div>
     </div>
   </a>
 
- <div class="flip-contact-card city-card">
-  <div class="flip-inner">
-    <div class="flip-front">Location: Rajasthan, India</div>
-    <div class="flip-back">
-      <span class="city-name">Parsneu</span>
+  <div class="flip-contact-card city-card">
+    <div class="flip-inner">
+      <div class="flip-front">Location: Rajasthan, India</div>
+      <div class="flip-back">
+        <span class="city-name">Parsneu</span>
+      </div>
     </div>
   </div>
-</div>
+
+  <button class="copy-email-btn" type="button" data-copy-email="darshanfxonline@gmail.com">
+    Copy Email Address
+  </button>
 
 </div>
+          <p class="contact-note">Typical turnaround: 24–48 hrs &bull; Direct WhatsApp &amp; email replies</p>
         </div>
 
         <form class="contact-form reveal" novalidate aria-label="Contact form">
@@ -578,7 +544,7 @@ I work fast, communicate clearly, and export every file in HD so it's ready to p
       </div>
     </section>
   </main>
-  <div class="project-modal" data-project-modal aria-hidden="true">
+  <div class="project-modal" data-project-modal role="dialog" aria-modal="true" aria-labelledby="project-modal-title" aria-hidden="true">
     <button class="project-modal-close" type="button" data-project-close aria-label="Close project preview">
       ×
     </button>
@@ -586,8 +552,9 @@ I work fast, communicate clearly, and export every file in HD so it's ready to p
     <div class="project-modal-box">
       <div class="project-modal-header">
         <span data-project-category>Project</span>
-        <h2 data-project-title>Project Preview</h2>
+        <h2 id="project-modal-title" data-project-title>Project Preview</h2>
         <p data-project-description>Project images preview.</p>
+        <div class="project-case-meta" data-project-meta></div>
       </div>
 
       <div class="project-modal-preview">
@@ -595,9 +562,16 @@ I work fast, communicate clearly, and export every file in HD so it's ready to p
           ‹
         </button>
 
-        <img  alt="" data-project-main-img>
-  <strong>Zoom</strong>
-</button>
+        <img alt="" data-project-main-img>
+
+        <button class="project-zoom-btn" type="button" data-zoom-open aria-label="Zoom project image">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
 
         <button class="project-nav-btn project-next" type="button" data-project-next aria-label="Next image">
           ›
@@ -605,26 +579,32 @@ I work fast, communicate clearly, and export every file in HD so it's ready to p
       </div>
 
       <div class="project-thumbnails" data-project-thumbnails></div>
+
+      <div class="project-modal-footer">
+        <span class="project-counter" data-project-counter></span>
+        <a class="btn btn-primary modal-cta-btn" data-project-cta
+          href="https://wa.me/918503925764?text=Hi%20DarshanFx%2C%20I%20want%20a%20similar%20design."
+          target="_blank" rel="noopener noreferrer">
+          Request Similar Design
+        </a>
+      </div>
     </div>
   </div>
 
-
-
-
-  <div class="image-modal" data-image-modal aria-hidden="true">
-    <button class="image-modal-close" type="button" data-image-modal-close aria-label="Close preview">
-      ×
-    </button>
-
-    <div class="image-modal-content">
-      <img alt="" data-image-modal-img>
-      <div class="image-modal-caption" data-image-modal-caption></div>
+  <div class="zoom-viewer" id="zoom-viewer" role="dialog" aria-modal="true" aria-label="Zoomed project image" aria-hidden="true">
+    <button class="zoom-close" type="button" data-zoom-close aria-label="Close zoom">×</button>
+    <img id="zoom-image" alt="Zoomed project image">
+    <div class="zoom-tools">
+      <button type="button" data-zoom-action="out" aria-label="Zoom out">−</button>
+      <span class="zoom-level" data-zoom-level>100%</span>
+      <button type="button" data-zoom-action="in" aria-label="Zoom in">+</button>
+      <button type="button" data-zoom-action="reset" aria-label="Reset zoom">Reset</button>
     </div>
   </div>
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <a class="brand footer-brand" href="">
+        <a class="brand footer-brand" href="#main">
           <span class="brand-mark"><img src="assets/images/logo.webp" alt=""></span>
           <span>DarshanFx</span>
         </a>
@@ -673,38 +653,6 @@ I work fast, communicate clearly, and export every file in HD so it's ready to p
   </footer>
 
   <button class="back-to-top" type="button" aria-label="Back to top">&uarr;</button>
-<script>
-(() => {
-  const cityCard = document.querySelector(".city-card");
-  const cityName = document.querySelector(".city-name");
-
-  if (!cityCard || !cityName) return;
-
-  const cities = ["Jaipur", "Jodhpur", "Bikaner", "Churu", "Ratangarh", "Parsneu"];
-  let timer;
-
-  cityCard.addEventListener("mouseenter", () => {
-    clearInterval(timer);
-
-    let index = 0;
-    cityName.textContent = cities[index];
-
-    timer = setInterval(() => {
-      index++;
-      cityName.textContent = cities[index];
-
-      if (index === cities.length - 1) {
-        clearInterval(timer);
-      }
-    }, 350);
-  });
-
-  cityCard.addEventListener("mouseleave", () => {
-    clearInterval(timer);
-    cityName.textContent = "Parsneu";
-  });
-})();
-</script>
   <script src="script.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

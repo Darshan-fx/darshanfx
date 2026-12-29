@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel | DarshanFx</title>
+  <link rel="icon" type="image/webp" href="assets/images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Auth Loading Screen -->
+  <div class="auth-loading" id="auth-loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Checking session...</p>
+  </div>
+
+  <!-- Login View (server-verified; no client-side passwords) -->
+  <main class="login-shell hidden" id="login-view">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="brand-row">
+        <span class="brand-mark"><img src="assets/images/logo.webp" alt="DarshanFx"></span>
+        <div>
+          <h1 id="login-title">DarshanFx Admin</h1>
+          <p>Private studio dashboard</p>
+        </div>
+      </div>
+
+      <form id="login-form" autocomplete="on">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" required placeholder="Enter admin username">
+        </div>
+
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="password-wrap">
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter admin password">
+            <button type="button" class="toggle-pass" id="toggle-password" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <p class="login-error hidden" id="login-error" role="alert"></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="login-submit">Sign In</button>
+      </form>
+
+      <p class="login-foot">
+        <a href="/">← Back to portfolio</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Authenticated Admin Dashboard -->
+  <div class="dashboard hidden" id="dashboard-view">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand-row">
+          <span class="brand-mark"><img src="assets/images/logo.webp" alt="DarshanFx"></span>
+          <div>
+            <strong>DarshanFx Admin</strong>
+            <span class="signed-in" id="signed-in-user"></span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="unsaved-badge hidden" id="unsaved-badge">Unsaved changes</span>
+          <a class="btn btn-ghost" href="/" target="_blank" rel="noopener noreferrer">View Site ↗</a>
+          <button type="button" class="btn btn-ghost" id="backup-btn">Export JSON</button>
+          <button type="button" class="btn btn-ghost" id="logout-btn">Logout</button>
+          <button type="button" class="btn btn-primary" id="publish-btn">Publish Live</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash-container">
+      <nav class="tab-bar" role="tablist" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="projects">Projects</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">Site Settings</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="testimonials">Testimonials</button>
+      </nav>
+
+      <!-- Projects Tab -->
+      <section class="panel" id="tab-projects" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Portfolio Projects</h2>
+            <p>Add, edit, upload images, reorder, or feature projects shown on your live site.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="add-project-btn">+ Add Project</button>
+        </div>
+        <div class="projects-list" id="projects-list"></div>
+      </section>
+
+      <!-- Site Settings Tab -->
+      <section class="panel hidden" id="tab-settings" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Site Settings</h2>
+            <p>Update hero copy, availability badge, contact details, and stats.</p>
+          </div>
+        </div>
+        <div class="settings-grid" id="settings-form">
+          <div class="field field-full checkbox-field">
+            <input type="checkbox" id="set-available">
+            <label for="set-available">Show "Available" green status pill in hero</label>
+          </div>
+          <div class="field field-full">
+            <label for="set-availability-text">Availability Text</label>
+            <input type="text" id="set-availability-text" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="set-hero-1">Hero Headline Line 1</label>
+            <input type="text" id="set-hero-1" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="set-hero-2">Hero Headline Line 2 (Accent)</label>
+            <input type="text" id="set-hero-2" maxlength="80">
+          </div>
+          <div class="field field-full">
+            <label for="set-hero-sub">Hero Subtitle</label>
+            <textarea id="set-hero-sub" rows="3" maxlength="400"></textarea>
+          </div>
+          <div class="field">
+            <label for="set-whatsapp">WhatsApp Number (digits with country code)</label>
+            <input type="text" id="set-whatsapp" inputmode="numeric" maxlength="15">
+          </div>
+          <div class="field">
+            <label for="set-email">Public Email</label>
+            <input type="email" id="set-email" maxlength="120">
+          </div>
+          <div class="field">
+            <label for="set-location">Location</label>
+            <input type="text" id="set-location" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="set-years">Years Experience (e.g. 1+)</label>
+            <input type="text" id="set-years" maxlength="16">
+          </div>
+          <div class="field">
+            <label for="set-designs">Designs Created (number)</label>
+            <input type="number" id="set-designs" min="0" max="1000000">
+          </div>
+          <div class="field field-full">
+            <label for="set-turnaround">Turnaround Note</label>
+            <input type="text" id="set-turnaround" maxlength="160">
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Tab -->
+      <section class="panel hidden" id="tab-testimonials" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>Client Testimonials</h2>
+            <p>Replace generic labels with real client names, brands, or YouTube channels.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="add-testimonial-btn">+ Add Testimonial</button>
+        </div>
+        <div class="testimonials-list" id="testimonials-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>
