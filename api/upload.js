@@ -65,13 +65,17 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 400, { error: "Invalid JSON payload." });
   }
 
-  const slug = String(body.slug || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  if (!slug || slug.length > 60) {
-    return sendJson(res, 400, { error: "Invalid project slug." });
+  const scope = body.scope === "og" ? "og" : "project";
+  let slug = "";
+  if (scope !== "og") {
+    slug = String(body.slug || "")
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    if (!slug || slug.length > 60) {
+      return sendJson(res, 400, { error: "Invalid project slug." });
+    }
   }
 
   const rawName = path.basename(String(body.filename || "image.webp")).toLowerCase();
@@ -108,7 +112,10 @@ module.exports = async function handler(req, res) {
     .slice(0, 40) || "design";
 
   const finalName = `${Date.now()}-${baseStem}${detected}`;
-  const targetPath = `assets/images/projects/${slug}/${finalName}`;
+  const targetPath =
+    scope === "og"
+      ? `assets/images/og/${finalName}`
+      : `assets/images/projects/${slug}/${finalName}`;
 
   try {
     await putFile(

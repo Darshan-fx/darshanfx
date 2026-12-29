@@ -9,6 +9,11 @@ const {
 const { getConfig, getFile, putFile } = require("./_lib/github");
 
 const CONTENT_PATH = "data/content.json";
+const SITE_URL = "https://darshanfx.vercel.app";
+const DEFAULT_OG_TITLE = "DarshanFx | Premium Graphic Designer in Rajasthan";
+const DEFAULT_OG_DESC =
+  "Premium posters, thumbnails, social media creatives, branding graphics, and promotional campaign visuals by Kanhaiyalal Suthar.";
+const DEFAULT_OG_IMAGE = "og-image.jpg";
 
 function isSafeImagePath(value) {
   if (typeof value !== "string") return false;
@@ -16,7 +21,61 @@ function isSafeImagePath(value) {
   if (!trimmed || trimmed.length > 300) return false;
   if (trimmed.includes("..")) return false;
   if (/^https:\/\//i.test(trimmed)) return true;
+  if (/^og-image\.(jpg|jpeg|png|webp)$/i.test(trimmed)) return true;
   return /^(assets|15-August)\/[a-zA-Z0-9._\-\/]+$/.test(trimmed);
+}
+
+function escapeHtmlAttr(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function detectMimeFromPath(imgPath) {
+  const clean = imgPath.split("?")[0].toLowerCase();
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".webp")) return "image/webp";
+  return "image/jpeg";
+}
+
+function buildAbsoluteOgImageUrl(ogImage, version) {
+  const base = /^https:\/\//i.test(ogImage)
+    ? ogImage.split("?")[0]
+    : `${SITE_URL}/${ogImage.replace(/^\/+/, "").split("?")[0]}`;
+  const v = String(version || "2").replace(/[^a-zA-Z0-9_-]/g, "") || "2";
+  return `${base}?v=${v}`;
+}
+
+function replaceMetaTag(html, attrName, attrVal, newContent) {
+  const escaped = escapeHtmlAttr(newContent);
+  const re = new RegExp(
+    `<meta\\s+${attrName}="${attrVal}"[\\s\\S]*?content="[^"]*"\\s*/?>`,
+    "i"
+  );
+  const replacement = `<meta ${attrName}="${attrVal}" content="${escaped}">`;
+  return re.test(html) ? html.replace(re, replacement) : html;
+}
+
+function updateIndexHtmlMeta(html, settings) {
+  const title = settings.ogTitle || DEFAULT_OG_TITLE;
+  const desc = settings.ogDescription || DEFAULT_OG_DESC;
+  const ogImgPath = settings.ogImage || DEFAULT_OG_IMAGE;
+  const ogImgUrl = buildAbsoluteOgImageUrl(ogImgPath, settings.ogImageVersion);
+  const ogMime = detectMimeFromPath(ogImgPath);
+
+  let updated = html;
+  updated = replaceMetaTag(updated, "property", "og:title", title);
+  updated = replaceMetaTag(updated, "property", "og:description", desc);
+  updated = replaceMetaTag(updated, "property", "og:image", ogImgUrl);
+  updated = replaceMetaTag(updated, "property", "og:image:secure_url", ogImgUrl);
+  updated = replaceMetaTag(updated, "property", "og:image:type", ogMime);
+  updated = replaceMetaTag(updated, "property", "og:image:alt", title);
+  updated = replaceMetaTag(updated, "name", "twitter:title", title);
+  updated = replaceMetaTag(updated, "name", "twitter:description", desc);
+  updated = replaceMetaTag(updated, "name", "twitter:image", ogImgUrl);
+  return updated;
 }
 
 function cleanStr(val, max = 300) {
@@ -51,6 +110,13 @@ function validateContentPayload(input) {
     turnaroundNote: cleanStr(rawSettings.turnaroundNote, 160),
     yearsExperience: cleanStr(rawSettings.yearsExperience || "1+", 16),
     designsCreated: Math.max(0, Math.min(1000000, Number(rawSettings.designsCreated) || 0)),
+    ogTitle: cleanStr(rawSettings.ogTitle || DEFAULT_OG_TITLE, 120),
+    ogDescription: cleanStr(rawSettings.ogDescription || DEFAULT_OG_DESC, 260),
+    ogImage: isSafeImagePath(rawSettings.ogImage)
+      ? rawSettings.ogImage.trim().split("?")[0]
+      : DEFAULT_OG_IMAGE,
+    ogImageVersion: cleanStr(String(rawSettings.ogImageVersion || "2"), 32)
+      .replace(/[^a-zA-Z0-9_-]/g, "") || "2",
   };
 
   if (!settings.whatsappNumber) {
@@ -199,7 +265,24 @@ module.exports = async function handler(req, res) {
         base64,
         `chore(admin): update site content via admin panel (${session.username})`
       );
-      return sendJson(res, 200, { ok: true, content: validated.data });
+
+      // Sync static OG/Twitter meta tags in index.html so WhatsApp/social crawlers see updates
+      let metaUpdated = false;
+      const indexFile = await getFile("index.html");
+      if (indexFile?.content) {
+        const currentHtml = Buffer.from(indexFile.content, "base64").toString("utf8");
+        const nextHtml = updateIndexHtmlMeta(currentHtml, validated.data.settings);
+        if (nextHtml !== currentHtml) {
+          await putFile(
+            "index.html",
+            Buffer.from(nextHtml, "utf8").toString("base64"),
+            `chore(admin): update link preview meta tags (${session.username})`
+          );
+          metaUpdated = true;
+        }
+      }
+
+      return sendJson(res, 200, { ok: true, content: validated.data, metaUpdated });
     } catch {
       return sendJson(res, 502, {
         error: "Failed to save content to GitHub. Check GITHUB_TOKEN permissions.",
@@ -209,3 +292,6 @@ module.exports = async function handler(req, res) {
 
   return sendJson(res, 405, { error: "Method not allowed." });
 };
+
+module.exports.updateIndexHtmlMeta = updateIndexHtmlMeta;
+module.exports.validateContentPayload = validateContentPayload;

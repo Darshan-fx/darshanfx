@@ -80,6 +80,7 @@
       <nav class="tab-bar" role="tablist" aria-label="Admin sections">
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="projects">Projects</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="settings">Site Settings</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="preview">Link Preview</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="testimonials">Testimonials</button>
       </nav>
 
@@ -147,6 +148,59 @@
           <div class="field field-full">
             <label for="set-turnaround">Turnaround Note</label>
             <input type="text" id="set-turnaround" maxlength="160">
+          </div>
+        </div>
+      </section>
+
+      <!-- Link Preview (WhatsApp / Social OG) Tab -->
+      <section class="panel hidden" id="tab-preview" role="tabpanel">
+        <div class="panel-head">
+          <div>
+            <h2>WhatsApp &amp; Social Link Preview</h2>
+            <p>Customize the image, title, and description shown when someone shares <code>darshanfx.vercel.app</code>. Publishing updates static meta tags in <code>index.html</code> automatically.</p>
+          </div>
+        </div>
+
+        <div class="preview-layout">
+          <div class="preview-fields">
+            <div class="field">
+              <label for="og-title">Preview Title</label>
+              <input type="text" id="og-title" maxlength="120" placeholder="DarshanFx | Premium Graphic Designer in Rajasthan">
+            </div>
+
+            <div class="field">
+              <label for="og-description">Preview Description</label>
+              <textarea id="og-description" rows="4" maxlength="260" placeholder="Short summary shown below the title on WhatsApp &amp; social apps."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="og-image-path">Preview Image Path</label>
+              <input type="text" id="og-image-path" maxlength="300" readonly>
+            </div>
+
+            <div class="preview-actions">
+              <input type="file" id="og-file-input" accept="image/jpeg,image/png,image/webp" class="hidden">
+              <button type="button" class="btn btn-primary" id="og-upload-btn">Upload New Preview Image</button>
+              <button type="button" class="btn btn-ghost" id="og-reset-btn">Reset to Default</button>
+            </div>
+
+            <p class="preview-hint">
+              Recommended: <strong>1200 &times; 630 px</strong> JPG or PNG (under 3 MB). We auto-bump <code>?v=</code> on every upload so WhatsApp &amp; social apps fetch the new image immediately after Vercel redeploys (~20 sec). Note: older WhatsApp chats may keep cached previews — test by sharing in a new chat.
+            </p>
+          </div>
+
+          <div class="wa-preview-wrap" aria-label="Live WhatsApp preview">
+            <span class="wa-preview-caption">Live Preview (WhatsApp style)</span>
+            <div class="wa-bubble">
+              <div class="wa-image-box">
+                <img id="wa-preview-img" src="og-image.jpg" alt="Link preview image">
+              </div>
+              <div class="wa-body">
+                <strong id="wa-preview-title">DarshanFx | Premium Graphic Designer in Rajasthan</strong>
+                <p id="wa-preview-desc">Premium posters, thumbnails, social media creatives, branding graphics, and promotional campaign visuals by Kanhaiyalal Suthar.</p>
+                <span class="wa-domain">darshanfx.vercel.app</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

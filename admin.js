@@ -174,6 +174,7 @@
     state = await res.json();
     setDirty(false);
     renderSettings();
+    renderPreview();
     renderProjects();
     renderTestimonials();
   }
@@ -200,7 +201,12 @@
       }
       state = data.content || state;
       setDirty(false);
-      showToast("Published live! Changes committed to GitHub.", "success");
+      showToast(
+        data.metaUpdated
+          ? "Published live! Site & WhatsApp preview updated (allow ~20s for Vercel redeploy)."
+          : "Published live! Changes committed to GitHub.",
+        "success"
+      );
     } catch {
       showToast("Network error while publishing.", "error");
     } finally {
@@ -257,6 +263,134 @@
     bindSetting("set-years", "yearsExperience");
     bindSetting("set-designs", "designsCreated", false, true);
     bindSetting("set-turnaround", "turnaroundNote");
+  }
+
+  /* =========================
+     Link Preview (OG / WhatsApp) Editor
+     ========================= */
+  const DEFAULT_OG = {
+    title: "DarshanFx | Premium Graphic Designer in Rajasthan",
+    description:
+      "Premium posters, thumbnails, social media creatives, branding graphics, and promotional campaign visuals by Kanhaiyalal Suthar.",
+    image: "og-image.jpg",
+  };
+
+  function updateWaMockup() {
+    const imgEl = document.getElementById("wa-preview-img");
+    const titleEl = document.getElementById("wa-preview-title");
+    const descEl = document.getElementById("wa-preview-desc");
+    if (!state?.settings) return;
+
+    const imgPath = state.settings.ogImage || DEFAULT_OG.image;
+    const ver = state.settings.ogImageVersion || "2";
+    if (imgEl) {
+      imgEl.src = imgPath.startsWith("http")
+        ? `${imgPath.split("?")[0]}?v=${ver}`
+        : `${imgPath}?v=${ver}`;
+    }
+    if (titleEl) titleEl.textContent = state.settings.ogTitle || DEFAULT_OG.title;
+    if (descEl) descEl.textContent = state.settings.ogDescription || DEFAULT_OG.description;
+  }
+
+  function renderPreview() {
+    if (!state?.settings) return;
+    if (!state.settings.ogTitle) state.settings.ogTitle = DEFAULT_OG.title;
+    if (!state.settings.ogDescription) state.settings.ogDescription = DEFAULT_OG.description;
+    if (!state.settings.ogImage) state.settings.ogImage = DEFAULT_OG.image;
+    if (!state.settings.ogImageVersion) state.settings.ogImageVersion = "2";
+
+    const titleInput = document.getElementById("og-title");
+    const descInput = document.getElementById("og-description");
+    const pathInput = document.getElementById("og-image-path");
+    const fileInput = document.getElementById("og-file-input");
+    const uploadBtn = document.getElementById("og-upload-btn");
+    const resetBtn = document.getElementById("og-reset-btn");
+
+    if (titleInput) {
+      titleInput.value = state.settings.ogTitle;
+      titleInput.oninput = () => {
+        state.settings.ogTitle = titleInput.value;
+        updateWaMockup();
+        setDirty(true);
+      };
+    }
+    if (descInput) {
+      descInput.value = state.settings.ogDescription;
+      descInput.oninput = () => {
+        state.settings.ogDescription = descInput.value;
+        updateWaMockup();
+        setDirty(true);
+      };
+    }
+    if (pathInput) pathInput.value = state.settings.ogImage;
+
+    if (uploadBtn && fileInput) {
+      uploadBtn.onclick = () => fileInput.click();
+      fileInput.onchange = async () => {
+        const file = fileInput.files?.[0];
+        fileInput.value = "";
+        if (!file) return;
+        if (file.size > 3 * 1024 * 1024) {
+          showToast("Preview image must be under 3 MB.", "error");
+          return;
+        }
+        const dataBase64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(new Error("Read failed"));
+          reader.readAsDataURL(file);
+        });
+
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = "Uploading...";
+        try {
+          const res = await fetch("/api/upload", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              scope: "og",
+              filename: file.name,
+              contentType: file.type,
+              dataBase64,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            showToast(data.error || "Upload failed.", "error");
+            return;
+          }
+          state.settings.ogImage = data.path;
+          state.settings.ogImageVersion = String(Date.now());
+          if (pathInput) pathInput.value = data.path;
+          updateWaMockup();
+          setDirty(true);
+          showToast("Preview image uploaded! Click Publish Live to update WhatsApp preview.", "success");
+        } catch {
+          showToast("Upload failed. Please try again.", "error");
+        } finally {
+          uploadBtn.disabled = false;
+          uploadBtn.textContent = "Upload New Preview Image";
+        }
+      };
+    }
+
+    if (resetBtn) {
+      resetBtn.onclick = () => {
+        state.settings.ogImage = DEFAULT_OG.image;
+        state.settings.ogTitle = DEFAULT_OG.title;
+        state.settings.ogDescription = DEFAULT_OG.description;
+        state.settings.ogImageVersion = String(Date.now());
+        if (titleInput) titleInput.value = state.settings.ogTitle;
+        if (descInput) descInput.value = state.settings.ogDescription;
+        if (pathInput) pathInput.value = state.settings.ogImage;
+        updateWaMockup();
+        setDirty(true);
+        showToast("Reset to default preview. Click Publish Live to apply.");
+      };
+    }
+
+    updateWaMockup();
   }
 
   /* =========================
