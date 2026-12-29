@@ -12,6 +12,7 @@
   const year = document.querySelector("#year");
   const themeToggle = document.querySelector("[data-theme-toggle]");
   const themeIcon = document.querySelector("[data-theme-icon]");
+  let liveWhatsappNumber = "918503925764";
 
   /* =========================
      1. Project Galleries (single source of truth)
@@ -361,7 +362,7 @@
         `Project Type: ${data.get("service")}\n\n` +
         `Project Details:\n${data.get("message")}`;
 
-      const whatsappURL = `https://wa.me/918503925764?text=${encodeURIComponent(message)}`;
+      const whatsappURL = `https://wa.me/${liveWhatsappNumber}?text=${encodeURIComponent(message)}`;
       formStatus.textContent =
         "Opening WhatsApp in a new tab with your project details...";
       window.open(whatsappURL, "_blank", "noopener,noreferrer");
@@ -506,7 +507,7 @@
     }
     if (projectCta) {
       const msg = `Hi DarshanFx, I loved your "${project.title}" project and want a similar design.`;
-      projectCta.href = `https://wa.me/918503925764?text=${encodeURIComponent(msg)}`;
+      projectCta.href = `https://wa.me/${liveWhatsappNumber}?text=${encodeURIComponent(msg)}`;
     }
 
     renderProjectImage();
@@ -877,8 +878,43 @@
       if (heroSub && s.heroSubtitle) heroSub.textContent = s.heroSubtitle;
       const note = document.querySelector(".contact-note");
       if (note && s.turnaroundNote) note.textContent = s.turnaroundNote;
-      const copyBtn = document.querySelector("[data-copy-email]");
-      if (copyBtn && s.email) copyBtn.dataset.copyEmail = s.email;
+      if (s.whatsappNumber) {
+        const cleanWa = String(s.whatsappNumber).replace(/\D/g, "");
+        if (cleanWa) {
+          liveWhatsappNumber = cleanWa;
+          document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+            link.href = link.href.replace(/https:\/\/wa\.me\/\d+/, `https://wa.me/${cleanWa}`);
+          });
+        }
+      }
+      if (s.email) {
+        const copyBtn = document.querySelector("[data-copy-email]");
+        if (copyBtn) copyBtn.dataset.copyEmail = s.email;
+        const mailLink = document.querySelector('a[href^="mailto:"]');
+        if (mailLink) {
+          mailLink.href = `mailto:${s.email}`;
+          const front = mailLink.querySelector(".flip-front");
+          if (front) front.textContent = `Email: ${s.email}`;
+        }
+      }
+      if (s.location) {
+        const locFront = document.querySelector(".city-card .flip-front");
+        if (locFront) locFront.textContent = `Location: ${s.location}`;
+      }
+      if (s.yearsExperience) {
+        const yearsEl = document.querySelector(".stats-grid article strong:not(.count-number)");
+        if (yearsEl) yearsEl.textContent = s.yearsExperience;
+      }
+      if (typeof s.designsCreated === "number" && s.designsCreated > 0) {
+        const countEl = document.querySelector(".count-number");
+        if (countEl) {
+          countEl.dataset.count = String(s.designsCreated);
+          const suffix = countEl.dataset.suffix || "";
+          if (countEl.textContent !== `0${suffix}`) {
+            countEl.textContent = `${s.designsCreated}${suffix}`;
+          }
+        }
+      }
     }
 
     if (Array.isArray(data.projects) && data.projects.length && portfolioGrid) {
